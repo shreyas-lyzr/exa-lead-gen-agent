@@ -5,7 +5,7 @@ Generate enriched lead lists with structured company data using Exa deep search.
 ## Run
 
 ```bash
-npx @open-gitagent/gitagent run -r https://github.com/<username>/exa-lead-gen-agent
+npx @open-gitagent/gitagent run -r https://github.com/shreyas-lyzr/exa-lead-gen-agent
 ```
 
 ## Prerequisites
