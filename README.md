@@ -10,10 +10,23 @@ npx @open-gitagent/gitagent run -r https://github.com/shreyas-lyzr/exa-lead-gen-
 
 ## Prerequisites
 
-Requires an [Exa API key](https://dashboard.exa.ai/api-keys). Add the Exa MCP server before running:
+Just an [Exa API key](https://dashboard.exa.ai/api-keys) in the environment. **No MCP server, no pip install** — the agent calls Exa's REST API directly via Python `urllib` (stdlib).
 
 ```bash
-claude mcp add --transport http exa "https://mcp.exa.ai/mcp?tools=deep_search_exa&exaApiKey=YOUR_EXA_API_KEY"
+EXA_API_KEY=your_key  npx @open-gitagent/gitagent run -r https://github.com/shreyas-lyzr/exa-lead-gen-agent
+```
+
+Or via ComputerAgent SDK:
+
+```ts
+import { runTask, LocalSubstrate } from "computeragent";
+await runTask({
+  source: { type: "git", url: "github.com/shreyas-lyzr/exa-lead-gen-agent" },
+  harness: "claude-agent-sdk",      // or "gitagent" or "deepagents" — engine-agnostic
+  runtime: new LocalSubstrate(),
+  envs: { ANTHROPIC_API_KEY, EXA_API_KEY },
+  message: "Find 15 Series A B2B SaaS companies using LangChain in production",
+});
 ```
 
 ## What It Can Do
